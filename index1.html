@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قانون مور وطاقة الخوادم | الصف الثاني بالبكالوريا المصرية</title>
+  <!-- خط القاهرة (Cairo) لدعم العربية بشكل عصري وواضح -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- مكتبة Chart.js للرسوم البيانية التفاعلية في المحاكي -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- مكتبة أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            navy: {
+              800: '#1e3a8a',
+              900: '#0f3d5e',
+              950: '#091e2e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* تنسيقات مخصصة للطباعة وشريط التمرير والمعادلات */
+    .math-ltr {
+      direction: ltr;
+      display: inline-block;
+      font-family: 'Cambria Math', 'Georgia', serif;
+    }
+    .formula-box {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cambria Math', 'Georgia', serif;
+    }
+    /* إخفاء شريط التمرير الأفقي في التبويبات */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .accordion-content {
+        display: block !important;
+        max-height: none !important;
+      }
+      .essay-answer {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- شريط تقدم القراءة العلوي -->
+  <div class="fixed top-0 right-0 left-0 h-1.5 bg-slate-200 dark:bg-slate-800 z-50 no-print">
+    <div id="readingProgress" class="h-full bg-gradient-to-l from-teal-500 via-cyan-500 to-blue-600 transition-all duration-150" style="width: 0%;"></div>
+  </div>
+
+  <!-- شريط التنقل العلوي الثابت (Navbar) -->
+  <header class="sticky top-1.5 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- الشعار والعنوان المختصر -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-blue-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <div class="hidden sm:block">
+            <span class="block text-sm font-extrabold text-slate-900 dark:text-white leading-tight">قانون مور وطاقة الخوادم</span>
+            <span class="block text-[11px] font-semibold text-teal-600 dark:text-teal-400">البكالوريا المصرية — 2 ثانوي</span>
+          </div>
+        </a>
+
+        <!-- روابط التنقل السريع (سطح المكتب) -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-bold">
+          <a href="#overview" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">التوثيق</a>
+          <a href="#axes" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">المحاور الخمسة</a>
+          <a href="#simulator" class="px-3 py-2 rounded-lg text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-colors flex items-center gap-1.5">
+            <i data-lucide="sliders" class="w-4 h-4"></i>
+            المحاكي التفاعلي
+          </a>
+          <a href="#python-code" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">كود Python</a>
+          <a href="#quiz" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">بنك الأسئلة</a>
+          <a href="#references" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">المصادر</a>
+        </nav>
+
+        <!-- أدوات البحث والوضع الليلي والطباعة -->
+        <div class="flex items-center gap-2">
+          <!-- حقل البحث الفوري -->
+          <div class="relative hidden md:block">
+            <input id="searchInput" type="text" placeholder="ابحث في المحاور..." class="w-48 xl:w-60 pl-8 pr-3 py-1.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5"></i>
+          </div>
+
+          <!-- زر الطباعة / حفظ PDF -->
+          <button onclick="window.print()" title="طباعة البحث أو حفظه كملف PDF" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 text-xs font-bold">
+            <i data-lucide="printer" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+            <span class="hidden sm:inline">حفظ PDF</span>
+          </button>
+
+          <!-- زر تبديل الوضع الليلي والنهاري -->
+          <button id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition-all shadow-sm">
+            <i id="sunIcon" data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+            <i id="moonIcon" data-lucide="moon" class="w-5 h-5 block dark:hidden text-slate-700"></i>
+          </button>
+
+          <!-- زر القائمة للهواتف -->
+          <button id="mobileMenuBtn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الهاتف المنسدلة -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="relative mb-2">
+          <input id="mobileSearchInput" type="text" placeholder="ابحث داخل محتوى البحث..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+          <a href="#overview" class="mobile-link px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">بطاقة التوثيق</a>
+          <a href="#axes" class="mobile-link px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">المحاور الخمسة</a>
+          <a href="#simulator" class="mobile-link px-3 py-2 rounded-xl bg-teal-600 text-white">المحاكي التفاعلي</a>
+          <a href="#python-code" class="mobile-link px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">كود Python</a>
+          <a href="#quiz" class="mobile-link px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">بنك الأسئلة</a>
+          <a href="#references" class="mobile-link px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">المصادر العلمية</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي وبطاقة التوثيق الرسمية (Hero & Cover Section) -->
+  <section id="top" class="relative overflow-hidden pt-8 pb-12 lg:pt-14 lg:pb-16 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+    <!-- خلفية هندسية خفيفة -->
+    <div class="absolute inset-0 opacity-5 dark:opacity-10 pointer-events-none" style="background-image: radial-gradient(#0d9488 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <!-- شارة النظام التعليمي -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-xs sm:text-sm font-bold mb-5 shadow-sm">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        <span>نظام البكالوريا المصرية — الصف الثاني الثانوي (مسار الهندسة وعلوم الحاسب / الفيزياء)</span>
+      </div>
+
+      <!-- العنوان الرئيسي -->
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white leading-tight mb-4">
+        قانون مور وطاقة الخوادم ومراكز البيانات:
+        <span class="block text-transparent bg-clip-text bg-gradient-to-l from-teal-600 to-blue-700 dark:from-teal-400 dark:to-cyan-400 mt-1">
+          دراسة فيزيائية وهندسية وبرمجية متكاملة
+        </span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-4xl leading-relaxed mb-8">
+        بحث علمي تحليلي ومشروع محاكاة تفاعلي يربط بين قوانين الفيزياء (القدرة الكهربائية، الديناميكا الحرارية، وميكانيكا الكم) ومفاهيم البرمجة والذكاء الاصطناعي المقررة في منهج الصف الثاني الثانوي، لاستكشاف أزمة طاقة الخوادم في عصر الذكاء الاصطناعي التوليدي.
+      </p>
+
+      <!-- بطاقة التوثيق الرسمية وفريق الإعداد -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- بطاقة فريق الإعداد -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center gap-2.5 text-teal-700 dark:text-teal-400 font-extrabold text-base mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span>فريق الإعداد والتنفيذ (الطلاب الباحثون)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold flex items-center justify-center text-sm shrink-0">1</span>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white text-sm">عبد الرحمن سمير محمد</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">2 ثانوي — هندسة وعلوم الحاسب</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="w-8 h-8 rounded-lg bg-blue-700 text-white font-bold flex items-center justify-center text-sm shrink-0">2</span>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white text-sm">إسلام أحمد عبد الغفار</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">2 ثانوي — هندسة وعلوم الحاسب</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="w-8 h-8 rounded-lg bg-cyan-700 text-white font-bold flex items-center justify-center text-sm shrink-0">3</span>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white text-sm">عبد المجيد محمد عبد المجيد</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">2 ثانوي — هندسة وعلوم الحاسب</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+              <span class="w-8 h-8 rounded-lg bg-indigo-700 text-white font-bold flex items-center justify-center text-sm shrink-0">4</span>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white text-sm">أحمد إيهاب</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">2 ثانوي — هندسة وعلوم الحاسب</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 sm:col-span-2 lg:col-span-1">
+              <span class="w-8 h-8 rounded-lg bg-purple-700 text-white font-bold flex items-center justify-center text-sm shrink-0">5</span>
+              <div>
+                <div class="font-bold text-slate-900 dark:text-white text-sm">أحمد الفداوي</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">2 ثانوي — هندسة وعلوم الحاسب</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة إحصائيات البحث -->
+        <div class="bg-gradient-to-br from-navy-900 to-teal-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-teal-300 font-bold text-sm mb-3">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              <span>بطاقة مؤشرات البحث والمشروع</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 my-3">
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+                <div class="text-2xl font-black text-teal-300">5</div>
+                <div class="text-xs text-slate-200 font-semibold">محاور علمية مترابطة</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+                <div class="text-2xl font-black text-cyan-300">~7,000</div>
+                <div class="text-xs text-slate-200 font-semibold">كلمة بحثية وتحليلية</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+                <div class="text-2xl font-black text-amber-300">13</div>
+                <div class="text-xs text-slate-200 font-semibold">سؤالًا استنتاجيًا (MCQ + مقالي)</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+                <div class="text-2xl font-black text-emerald-300">Python</div>
+                <div class="text-xs text-slate-200 font-semibold">محاكي تفاعلي + كود كامل</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-white/15 flex flex-wrap gap-2">
+            <a href="#simulator" class="flex-1 text-center py-2 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs transition-colors">
+              جرب المحاكي التفاعلي
+            </a>
+            <a href="#quiz" class="flex-1 text-center py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-colors">
+              اختبر فهمك الآن
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- مربع نواتج التعلم والربط بالمنهج -->
+      <div class="bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/80 rounded-2xl p-5">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-teal-600 text-white shrink-0 mt-0.5">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-teal-900 dark:text-teal-300 mb-1">الارتباط بمنهج الصف الثاني الثانوي ونواتج التعلم (البكالوريا المصرية):</h2>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              يربط هذا العمل البحثي بين مقررات <strong>الفيزياء</strong> (شدة التيار، فرق الجهد، المقاومة النوعية، القدرة الكهربائية <span class="math-ltr">P = V × I</span>، الطاقة الحرارية، السعة الحرارية النوعية، ومبادئ ميكانيكا الكم في أشباه الموصلات) ومقررات <strong>البرمجة والذكاء الاصطناعي</strong> (تحليل كفاءة الخوارزميات، تمثيل البيانات الرقمية <span class="math-ltr">FP32 / FP8</span>، الشبكات العصبية الاصطناعية، والبرمجة المتوازية بلغة Python).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي: المحاور الخمسة -->
+  <main id="axes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">الدراسة النظرية والتحليلية</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">المحاور العلمية الخمسة للبحث</h2>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <button id="expandAllBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-teal-500 transition-colors flex items-center gap-1.5">
+          <i data-lucide="chevrons-down" class="w-4 h-4 text-teal-600"></i>
+          توسيع جميع المحاور
+        </button>
+        <button id="collapseAllBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-teal-500 transition-colors flex items-center gap-1.5">
+          <i data-lucide="chevrons-up" class="w-4 h-4 text-slate-500"></i>
+          طيّ الكل
+        </button>
+      </div>
+    </div>
+
+    <!-- رسالة عدم وجود نتائج بحث -->
+    <div id="noSearchResults" class="hidden p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 mb-6">
+      <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+      <p class="font-bold text-slate-700 dark:text-slate-300">لم يتم العثور على فقرات مطابقة لعبارة البحث.</p>
+    </div>
+
+    <div class="space-y-6" id="axesContainer">
+
+      <!-- ==================== المحور الأول ==================== -->
+      <article class="axis-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300 font-black text-lg flex items-center justify-center shrink-0">
+              01
+            </div>
+            <div>
+              <span class="text-xs font-bold text-teal-600 dark:text-teal-400 block">المحور الأول</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">أساس قانون مور وتاريخه (Moore's Law)</h3>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="accordion-icon w-6 h-6 text-slate-400 transition-transform duration-300 rotate-180 shrink-0"></i>
+        </button>
+
+        <div class="accordion-content px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="pt-4">
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-teal-300 mb-2">1. النشأة التاريخية والجوهر الاقتصادي للقانون</h4>
+            <p class="mb-3">
+              في التاسع عشر من أبريل عام 1965، نشر المهندس والكيميائي الأمريكي <strong>جوردون مور (Gordon Moore)</strong> — الذي شارك لاحقًا في تأسيس شركة «إنتل» (Intel) الرائدة في صناعة المعالجات — مقالًا علميًا تاريخيًا في مجلة الإلكترونيات (Electronics) بعنوان <em>«حشر المزيد من المكونات في الدوائر المتكاملة»</em>. رصد مور في دراسته التطور السريع للدوائر المتكاملة (Integrated Circuits) منذ ابتكارها على يد جاك كيلبي وروبرت نويس في أواخر الخمسينيات، ولاحظ أن عدد المكونات الإلكترونية (الترانزستورات والمقاومات والمكثفات) التي يمكن دمجها على شريحة سيليكون واحدة بأقل تكلفة اقتصادية ممكنة يتضاعف سنويًا.
+            </p>
+            <p class="mb-3">
+              وبعد مرور عشر سنوات، وتحديدًا في عام 1975، أعاد جوردون مور تقييم توقعاته في ضوء التعقيد المتزايد لتصميم الدوائر، فقام بتعديل المدة الزمنية ليصبح التضاعف <strong>كل عامين تقريبًا (24 شهرًا)</strong>، وهو المعدل الذي استمر كقاعدة ذهبية تحكم صناعة التكنولوجيا لأكثر من خمسة عقود متتالية.
+            </p>
+            
+            <!-- رسم توضيحي SVG تفاعلي لتصور قانون مور وتضاعف الترانزستورات عبر العقود -->
+            <div class="my-6 p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="trending-up" class="w-5 h-5 text-teal-400"></i>
+                  <span class="font-extrabold text-sm text-teal-300">تصور بياني هندسي: تضاعف عدد الترانزستورات وفق قانون مور (من 1970 إلى 2026)</span>
+                </div>
+                <span class="text-[11px] bg-teal-500/20 text-teal-300 px-2.5 py-1 rounded-full font-bold">نمو أسي (Exponential Growth)</span>
+              </div>
+              <div class="py-2">
+                <svg viewBox="0 0 700 240" class="w-full h-auto overflow-visible">
+                  <!-- شبكة الخلفية -->
+                  <line x1="50" y1="200" x2="670" y2="200" stroke="#334155" stroke-width="1.5" />
+                  <line x1="50" y1="40" x2="50" y2="200" stroke="#334155" stroke-width="1.5" />
+                  <line x1="50" y1="120" x2="670" y2="120" stroke="#334155" stroke-dasharray="4 4" opacity="0.4" />
+                  
+                  <!-- منحنى النمو الأسي -->
+                  <path d="M 50 190 Q 250 185 400 130 T 650 45" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round" />
+                  
+                  <!-- النقاط الزمنية -->
+                  <!-- 1971: Intel 4004 -->
+                  <circle cx="80" cy="188" r="6" fill="#0d9488" />
+                  <text x="80" y="218" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Cairo">1971 (2.3K)</text>
+                  
+                  <!-- 1989: 486 -->
+                  <circle cx="200" cy="175" r="6" fill="#0d9488" />
+                  <text x="200" y="218" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Cairo">1989 (1.2M)</text>
+                  
+                  <!-- 2000: Pentium 4 -->
+                  <circle cx="330" cy="150" r="6" fill="#0d9488" />
+                  <text x="330" y="218" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Cairo">2000 (42M)</text>
+                  
+                  <!-- 2012: Xeon -->
+                  <circle cx="480" cy="100" r="6" fill="#3b82f6" />
+                  <text x="480" y="218" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="Cairo">2012 (2.3B)</text>
+                  
+                  <!-- 2026: AI Accelerators -->
+                  <circle cx="630" cy="50" r="7" fill="#10b981" />
+                  <text x="630" y="218" fill="#10b981" font-size="12" text-anchor="middle" font-weight="bold" font-family="Cairo">2026 (100B+)</text>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-400 text-center mt-2">
+                يوضح الرسم كيف يتضاعف عدد الترانزستورات تقريبًا كل عامين، مما مكن مراكز البيانات من استضافة حواسيب فائقة القدرة في حيز ضيق.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm">
+              <strong class="text-amber-900 dark:text-amber-300 block mb-1">تنبيه منهجي هام (موضع سؤال في البكالوريا):</strong>
+              <strong>قانون مور ليس قانونًا فيزيائيًا</strong> تفرضه قوانين الطبيعة مثل قانون أوم أو قوانين الديناميكا الحرارية، بل هو <strong>ملاحظة تجريبية (Empirical Observation) وخارطة طريق اقتصادية وتجارية</strong>. فقد اتخذت شركات أشباه الموصلات ومصانع المعدات ومراكز الأبحاث من هذا المعدل هدفًا استراتيجيًا ملزمًا لضمان بقائها في المنافسة السوقية. ويرتكز جوهر القانون على مفهوم اقتصادي دقيق يُعرف بـ<strong>«التكلفة المثلى لكل ترانزستور»</strong>؛ إذ إن زيادة كثافة الترانزستورات على الرقاقة الواحدة تؤدي إلى انخفاض تكلفة إنتاج الترانزستور الواحد بشكل مطرد.
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-teal-300 mb-2">2. آليات التصغير والطباعة الحجرية الضوئية (Photolithography)</h4>
+            <p class="mb-3">
+              لم يكن استمرار قانون مور ليتحقق لولا الثورات المتلاحقة في علوم المواد والفيزياء البصرية، وتحديدًا في تقنية <strong>الطباعة الحجرية الضوئية (Photolithography)</strong>. تُشبه هذه العملية التصوير الفوتوغرافي فائق الدقة؛ حيث تُصنّع رقاقة أسطوانية رقيقة من السيليكون فائق النقاء تُسمى «الويفر» (Silicon Wafer)، وتُطلى بمادة كيميائية حساسة للضوء تُعرف بالمقاوم الضوئي (Photoresist). بعد ذلك، يُسلَّط شعاع ضوئي مركز عبر قناع زجاجي (Photomask) يحمل المخطط الهندسي الدقيق للدوائر الإلكترونية، فتتفاعل المناطق المعرضة للضوء ليتم حفرها كيميائيًا وبناء مليارات الترانزستورات طبقة فوق طبقة.
+            </p>
+            <p class="mb-2">وتخضع دقة هذه العملية لقوانين الفيزياء الموجية، وتحديدًا <strong>معيار رايلي للحيود البصري (Rayleigh Criterion)</strong>:</p>
+            <div class="formula-box p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-900 dark:text-teal-300 my-3">
+              CD = k<sub>1</sub> × (λ ÷ NA)
+            </div>
+            <p class="mb-3">
+              حيث (<span class="math-ltr">CD</span>) هو أصغر بُعد حرج يمكن رسمه على السيليكون، و(<span class="math-ltr">λ</span>) هو الطول الموجي للضوء المستخدم، و(<span class="math-ltr">NA</span>) هي الفتحة العددية للعدسات البصرية، و(<span class="math-ltr">k<sub>1</sub></span>) معامل يعتمد على تقنيات التصنيع. يتضح من هذه العلاقة الفيزيائية أنه كلما قَصُر الطول الموجي (<span class="math-ltr">λ</span>) للشعاع المستخدم، أمكن نقش تفاصيل أصغر وأدق على رقاقة السيليكون. ولذلك انتقلت الصناعة من الأشعة فوق البنفسجية العميقة (<strong>DUV</strong> بطول موجي <span class="math-ltr">193 nm</span>) إلى <strong>الطباعة الحجرية بالأشعة فوق البنفسجية القصوى (EUV)</strong> بطول موجي يبلغ <strong><span class="math-ltr">13.5 nm</span></strong> فقط، مما أتاح تجميع أكثر من 100 إلى 200 مليار ترانزستور على شريحة واحدة.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-teal-300 mb-2">3. التمكين التاريخي لمراكز البيانات الحديثة</h4>
+            <ul class="list-disc pr-6 space-y-2 mb-4">
+              <li><strong>القفزة في الكثافة الحوسبية:</strong> في خمسينيات وستينيات القرن الماضي، كانت الحواسيب المركزية (Mainframes) تشغل قاعة كاملة بمساحة مئات الأمتار المربعة لتنفيذ بضع مئات من الآلاف من العمليات في الثانية. بفضل قانون مور، أصبحت خوادم الرفوف الحديثة (Rack Servers) بارتفاع <span class="math-ltr">4.45 cm</span> (وحدة رف قياسية 1U) تجمع قدرة حوسبية تفوق تلك الحواسيب التاريخية بملايين المرات.</li>
+              <li><strong>اقتصاديات الحجم وتوافر الخدمات:</strong> الانخفاض الأسي في تكلفة الترانزستور وتكلفة تخزين البت الواحد من البيانات مكّن شركات التكنولوجيا من بناء منشآت تضم مئات الآلاف من الخوادم المترابطة بتكلفة رأسمالية معقولة، مما جعل الحوسبة السحابية متاحة عالميًا.</li>
+            </ul>
+
+            <!-- جدول تطور المعالجات -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-navy-900 text-white">
+                  <tr>
+                    <th class="p-3">الحقبة الزمنية</th>
+                    <th class="p-3">نموذج المعالج</th>
+                    <th class="p-3">دقة التصنيع</th>
+                    <th class="p-3">عدد الترانزستورات</th>
+                    <th class="p-3">الأثر على بنية الحوسبة والخوادم</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold">1971</td>
+                    <td class="p-3">Intel 4004</td>
+                    <td class="p-3">10 ميكرومتر</td>
+                    <td class="p-3">2,300</td>
+                    <td class="p-3">بداية المعالجات الدقيقة والحاسبات الشخصية</td>
+                  </tr>
+                  <tr class="bg-slate-50 dark:bg-slate-800/50">
+                    <td class="p-3 font-bold">1989</td>
+                    <td class="p-3">Intel 80486</td>
+                    <td class="p-3">1 ميكرومتر</td>
+                    <td class="p-3">1.2 مليون</td>
+                    <td class="p-3">انتشار الخوادم المكتبية والشبكات المحلية</td>
+                  </tr>
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold">2000</td>
+                    <td class="p-3">Pentium 4</td>
+                    <td class="p-3">180 نانومتر</td>
+                    <td class="p-3">42 مليون</td>
+                    <td class="p-3">صعود الإنترنت وبدايات مراكز البيانات التجارية</td>
+                  </tr>
+                  <tr class="bg-slate-50 dark:bg-slate-800/50">
+                    <td class="p-3 font-bold">2012</td>
+                    <td class="p-3">Intel Xeon E5</td>
+                    <td class="p-3">22 نانومتر</td>
+                    <td class="p-3">2.3 مليار</td>
+                    <td class="p-3">التوسع الهائل للحوسبة السحابية والمحاكاة الافتراضية</td>
+                  </tr>
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold text-teal-600 dark:text-teal-400">2024–2026</td>
+                    <td class="p-3 font-semibold">مسرّعات AI حديثة</td>
+                    <td class="p-3">3–4 نانومتر</td>
+                    <td class="p-3 font-bold">80 – 200+ مليار</td>
+                    <td class="p-3">مراكز بيانات الذكاء الاصطناعي التوليدي الضخمة</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== المحور الثاني ==================== -->
+      <article class="axis-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-black text-lg flex items-center justify-center shrink-0">
+              02
+            </div>
+            <div>
+              <span class="text-xs font-bold text-blue-600 dark:text-blue-400 block">المحور الثاني</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">قانون دينارد — الوجه الآخر للمعادلة (Dennard Scaling)</h3>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="accordion-icon w-6 h-6 text-slate-400 transition-transform duration-300 shrink-0"></i>
+        </button>
+
+        <div class="accordion-content hidden px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="pt-4">
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-blue-300 mb-2">1. القاعدة الفيزيائية لتثبيت كثافة الطاقة</h4>
+            <p class="mb-3">
+              بينما أجاب قانون مور عن السؤال الهندسي والاقتصادي: <em>«كم ترانزستورًا يمكننا وضعه في شريحة واحدة؟»</em>، جاء المهندس الأمريكي <strong>روبرت دينارد (Robert Dennard)</strong> وزملاؤه في شركة IBM عام 1974 ليضعوا القواعد الفيزيائية والكهربائية التي تفسر سلوك الترانزستور عند تصغير أبعاده، وهو ما عُرف بـ<strong>قانون دينارد لتحجيم الترانزستورات (MOSFET Scaling)</strong>.
+            </p>
+            <p class="mb-2">عند تقليص أبعاد الترانزستور (الطول <span class="math-ltr">L</span>، العرض <span class="math-ltr">W</span>، وسُمك العازل <span class="math-ltr">t<sub>ox</sub></span>) بمعامل تصغير مقداره <span class="math-ltr">κ</span> (حيث <span class="math-ltr">κ &gt; 1</span>):</p>
+            <ul class="list-disc pr-6 space-y-2 mb-3">
+              <li><strong>المساحة (<span class="math-ltr">A</span>):</strong> تنخفض بمقدار <span class="math-ltr">1 / κ<sup>2</sup></span>، مما يسمح بمضاعفة عدد الترانزستورات في وحدة المساحة بمعامل <span class="math-ltr">κ<sup>2</sup></span>.</li>
+              <li><strong>الجهد الكهربائي (<span class="math-ltr">V</span>) والتيار (<span class="math-ltr">I</span>):</strong> يُخفّض كل من الجهد والتيار بنفس المعامل <span class="math-ltr">1 / κ</span> للحفاظ على شدة المجال الكهربائي (<span class="math-ltr">E = V ÷ d</span>) ثابتة داخل الترانزستور ومنع انهيار العازل.</li>
+              <li><strong>القدرة الكهربائية لكل ترانزستور (<span class="math-ltr">P</span>):</strong> استنادًا إلى قانون القدرة الكهربائية (<span class="math-ltr">P = V × I</span>)، تنخفض قدرة الترانزستور الواحد بمقدار <span class="math-ltr">1 / κ<sup>2</sup></span> وفق العلاقة: <span class="math-ltr">P<sub>new</sub> = (V ÷ κ) × (I ÷ κ) = P<sub>old</sub> ÷ κ<sup>2</sup></span>.</li>
+              <li><strong>السرعة وتردد الساعة (<span class="math-ltr">f</span>):</strong> يقل زمن تأخير البوابة المنطقية بمقدار <span class="math-ltr">1 / κ</span>، مما يسمح بزيادة تردد التشغيل (<span class="math-ltr">f</span>) بمعامل <span class="math-ltr">κ</span>.</li>
+            </ul>
+            <p>
+              كانت النتيجة الذهبية أن <strong>كثافة الطاقة (Power Density = القدرة الكلية ÷ المساحة) تبقى ثابتة تمامًا!</strong> وبفضل هذا التوازن السحري على مدار ثلاثة عقود (1974–2005)، ارتفعت ترددات المعالجات من بضعة ميغاهرتز إلى أكثر من <span class="math-ltr">3 GHz</span> دون ارتفاع خطير في حرارة الشريحة.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-blue-300 mb-2">2. انهيار قانون دينارد في 2005–2006 (جدار الطاقة)</h4>
+            <p class="mb-3">
+              حوالي عامي 2005 و2006، اصطدم قانون دينارد بجدار فيزيائي صلب يُعرف بـ<strong>«جدار الطاقة» (The Power Wall)</strong>، بسبب انتقال أبعاد الترانزستور إلى المقياس النانومتري الدقيق وسيطرة قوانين <strong>ميكانيكا الكم</strong>:
+            </p>
+            <ul class="list-disc pr-6 space-y-2 mb-3">
+              <li><strong>تسرب التيار الكهربائي (Subthreshold Leakage Current):</strong> لمواصلة خفض جهد التشغيل (<span class="math-ltr">V</span>)، كان لا بد من خفض <strong>جهد العتبة (Threshold Voltage)</strong> اللازم لفتح الترانزستور أو إغلاقه. وعندما انخفض الجهد إلى ما دون <span class="math-ltr">1.0 V</span>، فقد الترانزستور قدرته على الإغلاق التام، فبدأ التيار «يتسرب» باستمرار حتى والترانزستور في حالة السكون التام (Static Power).</li>
+              <li><strong>ظاهرة النفق الكمومي (Quantum Tunneling):</strong> أصبحت طبقة الأكسيد العازلة لبوابة الترانزستور رقيقة للغاية (لا يتجاوز سُمكها بضع ذرات فقط أقل من <span class="math-ltr">1.2 nm</span>)، مما سمح للإلكترونات بالعبور من خلال الحاجز العازل وفق ميكانيكا الكم، مسببةً هدرًا مستمرًا للطاقة وتوليد حرارة عالية.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-blue-300 mb-2">3. التحول المعماري نحو تعدد الأنوية (Multi-Core Revolution)</h4>
+            <p class="mb-2">مع توقف إمكانية خفض الجهد الكهربائي (<span class="math-ltr">V</span>)، أصبحت معادلة القدرة الديناميكية للمعالج:</p>
+            <div class="formula-box p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold text-slate-900 dark:text-blue-300 my-3">
+              P<sub>dynamic</sub> = C × V<sup>2</sup> × f
+            </div>
+            <p class="mb-3">
+              وبما أن (<span class="math-ltr">V</span>) أصبح ثابتًا تقريبًا، فإن رفع التردد (<span class="math-ltr">f</span>) يؤدي لارتفاع خطي وسريع في الحرارة، وظهور مشكلة <strong>«السيليكون المظلم» (Dark Silicon)</strong> حيث لا يمكن تشغيل جميع ترانزستورات الشريحة بأقصى طاقتها معًا. لذلك استجابت الصناعة بتثبيت الترددات حول <span class="math-ltr">2.5 – 4.0 GHz</span>، واستغلال الترانزستورات الإضافية لبناء <strong>أنوية متعددة (Multi-Core)</strong> تعمل بالتوازي.
+            </p>
+
+            <!-- مثال فيزيائي محلول -->
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 text-sm">
+              <strong class="text-blue-900 dark:text-blue-300 block mb-1">مثال فيزيائي محلول (تطبيق على منهج الصف الثاني الثانوي):</strong>
+              إذا كان معالج حاسوب يعمل بجهد تشغيل <span class="math-ltr">V = 1.0 V</span> وتردد <span class="math-ltr">f = 3.0 GHz</span> ويستهلك قدرة ديناميكية مقدارها <span class="math-ltr">100 W</span>. احسب القدرة الديناميكية الجديدة إذا حاول المهندسون رفع التردد إلى <span class="math-ltr">4.5 GHz</span> دون القدرة على خفض الجهد (بسبب انهيار قانون دينارد)، ثم احسب نسبة الزيادة في الحرارة الناتجة.<br>
+              <strong class="text-teal-700 dark:text-teal-400 mt-1.5 inline-block">الحل:</strong> بما أن <span class="math-ltr">P = C × V<sup>2</sup> × f</span>، وبثبات (<span class="math-ltr">C</span>) و(<span class="math-ltr">V</span>)، فإن القدرة تتناسب طرديًا مع التردد (<span class="math-ltr">P<sub>1</sub> ÷ P<sub>2</sub> = f<sub>1</sub> ÷ f<sub>2</sub></span>). إذن: <span class="math-ltr">P<sub>2</sub> = 100 × (4.5 ÷ 3.0) = 150 W</span>. أي أن زيادة التردد بنسبة 50% أدت لزيادة الحرارة الناتجة بنسبة <strong>50% كاملة</strong> في نفس المساحة الصغيرة!
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== المحور الثالث ==================== -->
+      <article class="axis-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-black text-lg flex items-center justify-center shrink-0">
+              03
+            </div>
+            <div>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 block">المحور الثالث</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">كفاءة الطاقة في الحوسبة — قانون كومي (Koomey's Law)</h3>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="accordion-icon w-6 h-6 text-slate-400 transition-transform duration-300 shrink-0"></i>
+        </button>
+
+        <div class="accordion-content hidden px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="pt-4">
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-emerald-300 mb-2">1. صياغة القانون ومفهوم العمليات لكل جول</h4>
+            <p class="mb-3">
+              في عام 2011، نشر الباحث والأستاذ في جامعة ستانفورد <strong>جوناثان كومي (Jonathan Koomey)</strong> دراسة تاريخية حللت كفاءة استهلاك الطاقة في الحواسيب منذ حاسوب الصمامات المفرغة ENIAC في الأربعينيات وحتى الحواسيب الحديثة. وخلص إلى قاعدة تجريبية عُرفت بـ<strong>قانون كومي</strong>:
+            </p>
+            <blockquote class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-r-4 border-emerald-600 text-slate-800 dark:text-emerald-200 font-semibold italic mb-3">
+              «عند ثبات الحمل الحسابي، يتضاعف عدد العمليات الحسابية التي يمكن إجراؤها لكل جول واحد من الطاقة المستهلكة كل 1.5 إلى 2.5 سنة تقريبًا (بمتوسط تاريخي بلغ 1.57 سنة).»
+            </blockquote>
+            <ul class="list-disc pr-6 space-y-1.5">
+              <li><strong>قانون مور:</strong> يقيس <strong>الكثافة الحوسبية</strong> (عدد الترانزستورات لكل وحدة مساحة).</li>
+              <li><strong>قانون دينارد:</strong> يفسر <strong>ثبات كثافة الطاقة</strong> (واط / ملم<sup>2</sup>) عبر خفض الجهد مع التصغير.</li>
+              <li><strong>قانون كومي:</strong> يقيس <strong>الكفاءة الطاقية</strong> (عدد العمليات الحسابية المنجزة مقابل كل جول واحد من الطاقة).</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-emerald-300 mb-2">2. محركات التحسن التاريخي وتباطؤ القانون وحد لانداور</h4>
+            <p class="mb-3">
+              استفاد قانون كومي من تقنيات ذكية مثل <strong>إدارة الجهد والتردد الديناميكي (DVFS)</strong> لخفض سرعة المعالج وجهده عند انخفاض الحمل، و<strong>إيقاف الطاقة الانتقائي (Power Gating)</strong> لفصل التيار عن الوحدات غير المستخدمة.
+            </p>
+            <p>
+              إلا أن وتيرة قانون كومي بدأت <strong>تتباطأ بشكل ملحوظ</strong> في العقد الأخير (ليصبح زمن التضاعف أطول من <span class="math-ltr">2.6</span> سنة) بسبب انهيار قانون دينارد والاقتراب من <strong>مبدأ لانداور (Landauer's Principle)</strong> الذي يحدد الحد الأدنى النظري للطاقة اللازمة لمحو بت واحد من المعلومات (<span class="math-ltr">E<sub>min</sub> = k<sub>B</sub> × T × ln(2) ≈ 2.87 × 10<sup>-21</sup> J</span> عند درجة حرارة الغرفة).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== المحور الرابع ==================== -->
+      <article class="axis-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-black text-lg flex items-center justify-center shrink-0">
+              04
+            </div>
+            <div>
+              <span class="text-xs font-bold text-amber-600 dark:text-amber-400 block">المحور الرابع</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">تباطؤ مور وزيادة الطلب — مفارقة جيفونز (Jevons Paradox)</h3>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="accordion-icon w-6 h-6 text-slate-400 transition-transform duration-300 shrink-0"></i>
+        </button>
+
+        <div class="accordion-content hidden px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="pt-4">
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-amber-300 mb-2">1. المفهوم الاقتصادي لمفارقة جيفونز في الحوسبة</h4>
+            <p class="mb-3">
+              في عام 1865، لاحظ الاقتصادي الإنجليزي <strong>ويليام ستانلي جيفونز</strong> أن ابتكار محركات بخارية أكثر كفاءة في استهلاك الفحم لم يقلل إجمالي استهلاك الفحم في بريطانيا، بل أدى إلى <strong>ارتفاعه بشكل هائل</strong>؛ لأن انخفاض تكلفة التشغيل شجع على التوسع في استخدام المحركات البخارية في صناعات جديدة. وتنطبق هذه المفارقة تمامًا على مراكز البيانات اليوم: فرغم تحسن كفاءة الخوادم، يرتفع الاستهلاك الكلي للكهرباء بسبب انفجار الطلب على الحوسبة السحابية، وبث الفيديو 4K/8K، وثورة <strong>الذكاء الاصطناعي التوليدي</strong>.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base font-extrabold text-navy-900 dark:text-amber-300 mb-2">2. التدريب مقابل الاستدلال وقفزة كثافة الأرفف (Rack Density)</h4>
+            <ul class="list-disc pr-6 space-y-2 mb-4">
+              <li><strong>مرحلة التدريب (Training) مقابل الاستدلال (Inference):</strong> يتطلب تدريب النماذج اللغوية الكبيرة (LLMs) تشغيل عشرات الآلاف من المسرّعات لأسابيع متواصلة، بينما تستهلك مرحلة الاستدلال (الإجابة عن استفسارات مئات الملايين من المستخدمين يوميًا) على مدار عمر النموذج طاقة تفوق طاقة التدريب بمراحل متعددة.</li>
+              <li><strong>قفزة استهلاك الشريحة وكثافة الأرفف:</strong> بينما كان معالج الخادم التقليدي (CPU) يستهلك <span class="math-ltr">100 – 250 W</span>، تستهلك مسرّعات الذكاء الاصطناعي الحديثة (GPUs / TPUs) <strong>من <span class="math-ltr">700 W</span> إلى أكثر من <span class="math-ltr">1,200 W</span> للشريحة الواحدة</strong>. ونتيجة لذلك، قفزت كثافة الطاقة للرف الواحد (Server Rack) من <strong><span class="math-ltr">4 – 8 kW</span></strong> في المراكز التقليدية إلى <strong><span class="math-ltr">40 – 120+ kW</span></strong> في مراكز بيانات الذكاء الاصطناعي الحديثة!</li>
+            </ul>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-navy-900 text-white">
+                  <tr>
+                    <th class="p-3">المؤشر التقني</th>
+                    <th class="p-3">مراكز البيانات التقليدية (2015)</th>
+                    <th class="p-3">مراكز الحوسبة السحابية (2020)</th>
+                    <th class="p-3">مراكز الذكاء الاصطناعي (2025–2026)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold">وحدة المعالجة الرئيسية</td>
+                    <td class="p-3">معالجات مركزية (CPU)</td>
+                    <td class="p-3">معالجات CPU + بداية GPU</td>
+                    <td class="p-3 font-semibold text-teal-600 dark:text-teal-400">مسرّعات AI متخصصة (GPU / ASIC)</td>
+                  </tr>
+                  <tr class="bg-slate-50 dark:bg-slate-800/50">
+                    <td class="p-3 font-bold">استهلاك الشريحة الواحدة</td>
+                    <td class="p-3">100 – 150 واط</td>
+                    <td class="p-3">200 – 300 واط</td>
+                    <td class="p-3 font-bold">700 – 1,200+ واط</td>
+                  </tr>
+                  <tr class="bg-white dark:bg-slate-900">
+                    <td class="p-3 font-bold">كثافة الطاقة لكل رف (Rack)</td>
+                    <td class="p-3">4 – 8 كيلوواط</td>
+                    <td class="p-3">10 – 20 كيلوواط</td>
+                    <td class="p-3 font-bold text-amber-600 dark:text-amber-400">40 – 120+ كيلوواط</td>
+                  </tr>
+                  <tr class="bg-slate-50 dark:bg-slate-800/50">
+                    <td class="p-3 font-bold">تقنية التبريد السائدة</td>
+                    <td class="p-3">تبريد هوائي تقليدي (CRAC)</td>
+                    <td class="p-3">تبريد هوائي مع عزل الممرات</td>
+                    <td class="p-3 font-semibold">تبريد سائل مباشر وبالغمر</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== المحور الخامس ==================== -->
+      <article class="axis-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-all">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-5 sm:p-6 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 font-black text-lg flex items-center justify-center shrink-0">
+              05
+            </div>
+            <div>
+              <span class="text-xs font-bold text-purple-600 dark:text-purple-400 block">المحور الخامس</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">الحلول والاتجاهات المستقبلية على 4 مستويات</h3>
+            </div>
+          </div>
+          <i data-lucide="chevron-down" class="accordion-icon w-6 h-6 text-slate-400 transition-transform duration-300 shrink-0"></i>
+        </button>
+
+        <div class="accordion-content hidden px-5 sm:px-6 pb-6 border-t border-slate-100 dark:border-slate-800 space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div class="pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- المستوى 1 -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 font-extrabold text-teal-700 dark:text-teal-400 mb-2">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+                <span>1. على مستوى الشرائح والمعمارية</span>
+              </div>
+              <ul class="list-disc pr-5 space-y-1.5 text-sm">
+                <li><strong>التغليف ثلاثي الأبعاد والرقاقات (Chiplets &amp; 3D Packaging):</strong> تقسيم المعالج إلى رقاقات صغيرة متخصصة تُرصّ عموديًا لتقليل المسافة بين المعالج والذاكرة وخفض الطاقة المهدرة في نقل البيانات.</li>
+                <li><strong>المسرّعات المتخصصة (DSAs):</strong> تصميم شرائح مخصصة للذكاء الاصطناعي فقط (مثل TPU وNPU) وإزالة الدوائر العامة غير الضرورية.</li>
+                <li><strong>الحوسبة منخفضة الدقة (FP8 / FP4):</strong> تقليل الدقة الرقمية لأوزان الشبكات العصبية من 32-bit إلى 8-bit أو 4-bit يقلل استهلاك الطاقة والذاكرة بمقدار 4 إلى 8 أضعاف.</li>
+                <li><strong>الضوئيات السيليكونية (Silicon Photonics):</strong> نقل البيانات عبر الفوتونات (الضوء) بدلًا من الأسلاك النحاسية لإزالة المقاومة الكهربائية والحرارة.</li>
+              </ul>
+            </div>
+
+            <!-- المستوى 2 -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 font-extrabold text-blue-700 dark:text-blue-400 mb-2">
+                <i data-lucide="droplets" class="w-5 h-5"></i>
+                <span>2. على مستوى مركز البيانات والبنية التحتية</span>
+              </div>
+              <ul class="list-disc pr-5 space-y-1.5 text-sm">
+                <li><strong>التبريد السائل (Liquid Cooling):</strong> ينقل الماء والسوائل العازلة الحرارة بكفاءة تفوق الهواء بأكثر من <strong>3,000 مرة</strong>، ويُطبق عبر <strong>التبريد المباشر للشريحة (Direct-to-Chip)</strong> أو <strong>التبريد بالغمر (Immersion Cooling)</strong> الذي يلغي مراوح الخوادم ويوفر 10–15% من الطاقة.</li>
+                <li><strong>رفع مؤشر فعالية الطاقة (PUE):</strong> يقيس نسبة إجمالي طاقة المبنى إلى طاقة الحوسبة (<span class="math-ltr">PUE = Total ÷ IT</span>). القيمة المثالية <span class="math-ltr">1.0</span>، وتقترب المراكز الحديثة من <span class="math-ltr">1.1</span>.</li>
+                <li><strong>إعادة استخدام الحرارة المهدرة:</strong> توجيه المياه الساخنة الخارجة من التبريد لتدفئة المنازل والبيوت الزجاجية الزراعية.</li>
+              </ul>
+            </div>
+
+            <!-- المستوى 3 -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 font-extrabold text-emerald-700 dark:text-emerald-400 mb-2">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+                <span>3. على مستوى مصادر الطاقة والشبكة الكهربائية</span>
+              </div>
+              <ul class="list-disc pr-5 space-y-1.5 text-sm">
+                <li><strong>الطاقة المتجددة وعقود الشراء (PPAs):</strong> تمويل محطات شمسية ورياح مخصصة للمراكز مع السعي للمطابقة الساعية النظيفة (24/7 Carbon-Free Energy).</li>
+                <li><strong>تخزين الطاقة بالبطاريات (BESS):</strong> بطاريات عملاقة تخزن فائض الطاقة المتجددة نهارًا لتشغيل الخوادم ليلًا وتستبدل مولدات الديزل.</li>
+                <li><strong>المفاعلات النووية المعيارية الصغيرة (SMRs):</strong> توفر طاقة نظيفة خالية من الكربون ومستمرة بنسبة تزيد عن 90% (Baseload) لتغذية مراكز الذكاء الاصطناعي على مدار الساعة.</li>
+              </ul>
+            </div>
+
+            <!-- المستوى 4 -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center gap-2 font-extrabold text-purple-700 dark:text-purple-400 mb-2">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+                <span>4. على مستوى البرمجيات والخوارزميات</span>
+              </div>
+              <ul class="list-disc pr-5 space-y-1.5 text-sm">
+                <li><strong>معمارية مزيج الخبراء (Mixture of Experts - MoE):</strong> تنشيط جزء صغير فقط من الشبكة العصبية (الخبير المختص بالسؤال) لكل استعلام، مما يوفر 70–80% من الطاقة.</li>
+                <li><strong>ضغط النماذج والتكميم والتقطير:</strong> تحويل الأوزان لصيغ صغيرة (INT8/INT4) وتدريب نماذج «طالب» خفيفة تحاكي النماذج الضخمة.</li>
+                <li><strong>الحوسبة الواعية بالكربون (Carbon-Aware Scheduling):</strong> جدولة المهام غير العاجلة لتُنفذ في الأوقات والمناطق التي تشهد ذروة إنتاج الطاقة النظيفة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ==================== المحاكي التفاعلي الحقيقي للمشروع التطبيقي ==================== -->
+  <section id="simulator" class="py-12 bg-slate-100/80 dark:bg-slate-900/70 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300 text-xs font-extrabold mb-2">
+          <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+          المشروع البحثي التطبيقي التفاعلي (Interactive Simulator)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">محاكي طاقة مراكز البيانات والذكاء الاصطناعي</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1">
+          عدّل معاملات مركز البيانات أدناه لمقارنة الاستهلاك السنوي والتكلفة المادية والبصمة الكربونية بين <strong>النظام التقليدي (تبريد هوائي + FP32)</strong> و<strong>الإعدادات المستدامة التي تختارها</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- لوحة التحكم (Sliders & Controls) -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-teal-600"></i>
+              مدخلات المحاكاة الهندسية
+            </h3>
+            <button id="resetSimBtn" class="text-xs font-bold text-teal-600 hover:text-teal-500 underline">إعادة الضبط</button>
+          </div>
+
+          <!-- 1. عدد الخوادم -->
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-1.5">
+              <label for="serverCountSlider">عدد الخوادم في المركز:</label>
+              <span id="serverCountVal" class="text-teal-600 dark:text-teal-400 font-extrabold">200 خادم</span>
+            </div>
+            <input id="serverCountSlider" type="range" min="50" max="1000" step="50" value="200" class="w-full accent-teal-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+              <span>50 خادم</span>
+              <span>500 خادم</span>
+              <span>1000 خادم</span>
+            </div>
+          </div>
+
+          <!-- 2. قدرة الخادم الواحد بالواط -->
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-1.5">
+              <label for="serverPowerSlider">قدرة الخادم الواحد (بدقة FP32):</label>
+              <span id="serverPowerVal" class="text-blue-600 dark:text-blue-400 font-extrabold">5,000 واط (5 kW)</span>
+            </div>
+            <input id="serverPowerSlider" type="range" min="1000" max="12000" step="500" value="5000" class="w-full accent-blue-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+              <span>1 kW (خادم عادي)</span>
+              <span>6 kW</span>
+              <span>12 kW (خادم 8x GPU)</span>
+            </div>
+          </div>
+
+          <!-- 3. نظام التبريد ومؤشر PUE -->
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-1.5">
+              <label for="pueSlider">مؤشر فعالية استخدام الطاقة (PUE):</label>
+              <span id="pueVal" class="text-emerald-600 dark:text-emerald-400 font-extrabold">1.10 (تبريد سائل متطور)</span>
+            </div>
+            <input id="pueSlider" type="range" min="1.08" max="2.00" step="0.02" value="1.10" class="w-full accent-emerald-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+              <span>1.08 (تبريد سائل مثالي)</span>
+              <span>1.50 (متوسط)</span>
+              <span>2.00 (هوائي قديم)</span>
+            </div>
+          </div>
+
+          <!-- 4. الدقة الحسابية للذكاء الاصطناعي -->
+          <div>
+            <span class="block text-sm font-bold mb-2">الدقة الحسابية لنموذج الذكاء الاصطناعي:</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="btnFP32" class="precision-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                FP32 (دقة تقليدية 100%)
+              </button>
+              <button type="button" id="btnFP8" class="precision-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all border-teal-600 bg-teal-600 text-white shadow-sm">
+                FP8 (دقة منخفضة — توفير 70%)
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. نسبة الاعتماد على الطاقة النظيفة (SMR + متجددة) -->
+          <div>
+            <div class="flex justify-between text-sm font-bold mb-1.5">
+              <label for="cleanEnergySlider">نسبة الطاقة النظيفة (SMR + شمسية):</label>
+              <span id="cleanEnergyVal" class="text-purple-600 dark:text-purple-400 font-extrabold">80%</span>
+            </div>
+            <input id="cleanEnergySlider" type="range" min="0" max="100" step="10" value="80" class="w-full accent-purple-600 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- لوحة النتائج والرسوم البيانية -->
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+          <!-- بطاقات المؤشرات الأربعة -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">الاستهلاك السنوي</span>
+              <span id="resEnergyMWh" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1 block">2,891</span>
+              <span class="text-[11px] font-bold text-teal-600 dark:text-teal-400">ميغاواط.ساعة (MWh)</span>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">التكلفة السنوية</span>
+              <span id="resCostUSD" class="text-xl sm:text-2xl font-black text-blue-700 dark:text-blue-400 mt-1 block">$289K</span>
+              <span class="text-[11px] font-bold text-slate-500">بسعر $0.10 / kWh</span>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">انبعاثات الكربون</span>
+              <span id="resCO2Tons" class="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 block">260</span>
+              <span class="text-[11px] font-bold text-slate-500">طن متري CO<sub>2</sub> / سنة</span>
+            </div>
+
+            <div class="bg-gradient-to-br from-teal-600 to-emerald-700 p-4 rounded-2xl text-white shadow-sm">
+              <span class="text-xs font-bold text-teal-100 block">نسبة الوفر في الطاقة</span>
+              <span id="resSavingsPct" class="text-xl sm:text-2xl font-black mt-1 block">79.4%</span>
+              <span class="text-[11px] font-bold text-teal-100">مقارنة بالمركز التقليدي</span>
+            </div>
+          </div>
+
+          <!-- الرسم البياني التفاعلي -->
+          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-extrabold text-sm text-slate-800 dark:text-slate-200">مقارنة الاستهلاك السنوي للكهرباء (MWh): المركز التقليدي مقابل إعداداتك الحالية</h4>
+            </div>
+            <div class="relative h-60 w-full">
+              <canvas id="energyChart"></canvas>
+            </div>
+            <p id="simSummaryText" class="text-xs text-slate-600 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              توفّر إعداداتك الحالية ما يعادل استهلاك مئات المنازل السنوي من الكهرباء بفضل خفض مؤشر PUE واستخدام دقة FP8.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم عرض كود Python الكامل للمشروع مع زر النسخ -->
+      <div id="python-code" class="mt-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 text-white border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="flex gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-mono font-semibold text-slate-300 mr-2">datacenter_energy_project.py — كود المشروع بلغة Python (2 ثانوي)</span>
+          </div>
+          <button id="copyCodeBtn" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="copyCodeText">نسخ الكود</span>
+          </button>
+        </div>
+        <pre id="pythonSourceCode" class="p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950" dir="ltr" style="text-align: left;"># مشروع الصف الثاني الثانوي (البكالوريا المصرية): محاكاة كفاءة الطاقة في مراكز البيانات
+def simulate_datacenter(scenario_name, it_power_kw, cooling_power_kw, hours_per_year=8760, kwh_price=0.10):
+    # 1. حساب القدرة الكلية ومؤشر فعالية استخدام الطاقة (PUE)
+    total_power_kw = it_power_kw + cooling_power_kw
+    pue = total_power_kw / it_power_kw
+
+    # 2. حساب الطاقة السنوية المستهلكة (كيلوواط.ساعة)
+    annual_energy_kwh = total_power_kw * hours_per_year
+
+    # 3. حساب التكلفة السنوية والانبعاثات الكربونية (طن متري)
+    annual_cost_usd = annual_energy_kwh * kwh_price
+    co2_tons = (annual_energy_kwh * 0.45) / 1000
+
+    return {
+        "name": scenario_name,
+        "pue": pue,
+        "total_kw": total_power_kw,
+        "energy_kwh": annual_energy_kwh,
+        "cost_usd": annual_cost_usd,
+        "co2_tons": co2_tons
+    }
+
+# تعريف السيناريوهات الثلاثة للمقارنة
+s1 = simulate_datacenter("1. مركز تقليدي (تبريد هوائي + FP32)", 1000, 600)
+s2 = simulate_datacenter("2. مركز مطوّر (تبريد سائل + FP32)", 1000, 100)
+# في السيناريو الثالث، تقنية FP8 توفر 70% من طاقة الحوسبة لتصبح 300 كيلوواط
+s3 = simulate_datacenter("3. مركز مستدام (تبريد سائل + FP8)", 300, 30)
+
+for s in [s1, s2, s3]:
+    print(f"--- {s['name']} ---")
+    print(f"مؤشر PUE: {s['pue']:.2f} | القدرة الكلية: {s['total_kw']} kW")
+    print(f"الاستهلاك السنوي: {s['energy_kwh']:,.0f} kWh | التكلفة: ${s['cost_usd']:,.0f} | الكربون: {s['co2_tons']:,.1f} طن\n")
+
+saved_energy = s1["energy_kwh"] - s3["energy_kwh"]
+saved_percentage = (saved_energy / s1["energy_kwh"]) * 100
+print(f"إجمالي الوفر السنوي المحقق: {saved_energy:,.0f} kWh بنسبة توفير {saved_percentage:.1f}%")</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== بنك الأسئلة الاستنتاجية التفاعلي ==================== -->
+  <section id="quiz" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <span class="text-xs font-extrabold text-teal-600 dark:text-teal-400">وفق مواصفات الورقة الامتحانية للبكالوريا المصرية (50% MCQ + 50% مقالي)</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">بنك الأسئلة الاستنتاجية التفاعلي</h2>
+    </div>
+
+    <!-- القسم الأول: الاختيار من متعدد التفاعلي -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">أولًا: أسئلة الاختيار من متعدد (8 أسئلة — تصحيح فوري)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">اختر الإجابة الصحيحة لكل سؤال لمعرفة التفسير العلمي وحساب درجتك النهائية.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-sm font-extrabold text-teal-800 dark:text-teal-300">
+            النتيجة: <span id="quizScore">0</span> / 8
+          </div>
+          <button id="resetQuizBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition-colors">
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+
+      <div id="mcqContainer" class="space-y-6">
+        <!-- يتم توليد الأسئلة الثمانية ديناميكيًا عبر JavaScript -->
+      </div>
+    </div>
+
+    <!-- القسم الثاني: الأسئلة المقالية الاستنتاجية -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">ثانيًا: الأسئلة المقالية الاستنتاجية (5 أسئلة للتحليل والتعليل)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">حاول صياغة الإجابة ذهنيًا أو كتابيًا، ثم اضغط على «إظهار نموذج الإجابة» للمراجعة الذاتية.</p>
+      </div>
+
+      <div id="essayContainer" class="space-y-4">
+        <!-- يتم توليد الأسئلة المقالية الخمسة ديناميكيًا عبر JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== المصادر والمراجع العلمية ==================== -->
+  <footer id="references" class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5 mb-2">
+          <i data-lucide="library" class="w-6 h-6 text-teal-400"></i>
+          <span>المصادر والمراجع العلمية المعتمدة (باللغة العربية)</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400">قائمة الأوراق البحثية والتقارير الدولية والأطر المنهجية التي استند إليها البحث والمشروع التطبيقي:</p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm list-decimal pr-5 mb-10">
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">جوردون مور (1965):</strong> «حشر المزيد من المكونات في الدوائر المتكاملة»، مجلة الإلكترونيات (Electronics)، المجلد 38، العدد 8، ص 114–117.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">روبرت دينارد وآخرون (1974):</strong> «تصميم ترانزستورات MOSFET ذات الأبعاد الفيزيائية المتناهية الصغر»، مجلة معهد مهندسي الكهرباء والإلكترونيات للدوائر الصلبة (IEEE)، المجلد 9، العدد 5، ص 256–268.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">جوناثان كومي وآخرون (2011):</strong> «دلالات الاتجاهات التاريخية في الكفاءة الكهربائية للحوسبة»، حوليات تاريخ الحوسبة (IEEE)، المجلد 33، العدد 3، ص 46–54.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">ويليام ستانلي جيفونز (1865):</strong> «مسألة الفحم: بحث في تقدم الأمة والاستنزاف المحتمل لمناجم الفحم»، دار ماكميلان للنشر، لندن.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">الوكالة الدولية للطاقة (2024):</strong> «تقرير الكهرباء 2024: تحليل وتوقعات الطلب على الطاقة في مراكز البيانات والذكاء الاصطناعي حتى عام 2026»، باريس.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">رولف لانداور (1961):</strong> «عدم القابلية للعكس وتوليد الحرارة في عملية الحوسبة»، مجلة IBM للبحث والتطوير، المجلد 5، العدد 3، ص 183–191.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">هادي إسماعيل زاده وآخرون (2011):</strong> «السيليكون المظلم ونهاية تحجيم دينارد»، وقائع الندوة الدولية حول معمارية الحاسوب (ISCA)، ص 365–376.
+        </li>
+        <li class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/70">
+          <strong class="text-teal-300">وزارة التربية والتعليم والتعليم الفني المصرية (2026):</strong> «الإطار العام لمناهج نظام البكالوريا المصرية — الصف الثاني الثانوي (مقررات الفيزياء والبرمجة والذكاء الاصطناعي)»، القاهرة.
+        </li>
+      </ol>
+
+      <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          إعداد الطلاب: <strong class="text-slate-200">عبد الرحمن سمير محمد • إسلام أحمد عبد الغفار • عبد المجيد محمد عبد المجيد • أحمد إيهاب • أحمد الفداوي</strong>
+        </div>
+        <div>
+          الصف الثاني الثانوي — نظام البكالوريا المصرية (2026)
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- السكربت التفاعلي الشامل -->
+  <script>
+    // 1. تهيئة الأيقونات
+    lucide.createIcons();
+
+    // 2. إدارة الوضع الليلي (Dark Mode) والنهاري (Light Mode)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('bac_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+    initTheme();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('bac_theme', isDark ? 'dark' : 'light');
+      updateChartTheme();
+    });
+
+    // 3. قائمة الهاتف المحمول
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 4. شريط تقدم القراءة العلوي
+    const readingProgress = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      readingProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    });
+
+    // 5. نظام الأكورديون (طي وتوسيع المحاور الخمسة)
+    const triggers = document.querySelectorAll('.accordion-trigger');
+    triggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.accordion-icon');
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('hidden'));
+      document.querySelectorAll('.accordion-icon').forEach(i => i.classList.add('rotate-180'));
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.accordion-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.accordion-icon').forEach(i => i.classList.remove('rotate-180'));
+    });
+
+    // 6. البحث الفوري داخل المحاور الخمسة
+    function filterAxes(query) {
+      const term = query.trim().toLowerCase();
+      const cards = document.querySelectorAll('.axis-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const content = card.querySelector('.accordion-content');
+        const icon = card.querySelector('.accordion-icon');
+
+        if (!term || text.includes(term)) {
+          card.classList.remove('hidden');
+          visibleCount++;
+          if (term) {
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+          }
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      const noResultsEl = document.getElementById('noSearchResults');
+      if (visibleCount === 0) {
+        noResultsEl.classList.remove('hidden');
+      } else {
+        noResultsEl.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => filterAxes(e.target.value));
+    document.getElementById('mobileSearchInput').addEventListener('input', (e) => filterAxes(e.target.value));
+
+    // 7. المحاكي التفاعلي لطاقة مراكز البيانات والرسوم البيانية (Chart.js)
+    const serverCountSlider = document.getElementById('serverCountSlider');
+    const serverPowerSlider = document.getElementById('serverPowerSlider');
+    const pueSlider = document.getElementById('pueSlider');
+    const cleanEnergySlider = document.getElementById('cleanEnergySlider');
+    const btnFP32 = document.getElementById('btnFP32');
+    const btnFP8 = document.getElementById('btnFP8');
+
+    let isFP8 = true; // الافتراضي FP8 لتوضيح الوفر
+    let energyChart = null;
+
+    function setPrecision(useFP8) {
+      isFP8 = useFP8;
+      if (isFP8) {
+        btnFP8.className = 'precision-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all border-teal-600 bg-teal-600 text-white shadow-sm';
+        btnFP32.className = 'precision-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      } else {
+        btnFP32.className = 'precision-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all border-blue-600 bg-blue-600 text-white shadow-sm';
+        btnFP8.className = 'precision-btn py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      }
+      updateSimulation();
+    }
+
+    btnFP32.addEventListener('click', () => setPrecision(false));
+    btnFP8.addEventListener('click', () => setPrecision(true));
+
+    function updateSimulation() {
+      const servers = parseInt(serverCountSlider.value);
+      const powerPerServerW = parseInt(serverPowerSlider.value);
+      const pue = parseFloat(pueSlider.value);
+      const cleanPct = parseInt(cleanEnergySlider.value);
+
+      // تحديث النصوص التوضيحية للمدخلات
+      document.getElementById('serverCountVal').textContent = `${servers.toLocaleString()} خادم`;
+      document.getElementById('serverPowerVal').textContent = `${powerPerServerW.toLocaleString()} واط (${(powerPerServerW / 1000).toFixed(1)} kW)`;
+
+      let coolingLabel = 'تبريد سائل متطور';
+      if (pue > 1.6) coolingLabel = 'تبريد هوائي تقليدي';
+      else if (pue > 1.25) coolingLabel = 'تبريد هوائي محسّن';
+      document.getElementById('pueVal').textContent = `${pue.toFixed(2)} (${coolingLabel})`;
+      document.getElementById('cleanEnergyVal').textContent = `${cleanPct}%`;
+
+      // الحسابات الفيزيائية (8760 ساعة في السنة)
+      const baseItKw = (servers * powerPerServerW) / 1000;
+
+      // السيناريو المرجعي التقليدي: نفس عدد الخوادم، دقة FP32 (100%)، وتبريد هوائي PUE = 1.60
+      const tradTotalKw = baseItKw * 1.60;
+      const tradEnergyMWh = (tradTotalKw * 8760) / 1000;
+
+      // السيناريو الحالي المختار من الطالب:
+      const precisionFactor = isFP8 ? 0.30 : 1.00; // FP8 يستهلك 30% فقط (توفير 70%)
+      const currentItKw = baseItKw * precisionFactor;
+      const currentTotalKw = currentItKw * pue;
+      const currentEnergyMWh = (currentTotalKw * 8760) / 1000;
+
+      const costUSD = currentEnergyMWh * 1000 * 0.10; // $0.10 لكل kWh
+      // معامل الانبعاث للوقود الأحفوري 0.45 طن لكل MWh، ويقل حسب نسبة الطاقة النظيفة
+      const fossilRatio = (100 - cleanPct) / 100;
+      const co2Tons = currentEnergyMWh * 0.45 * fossilRatio;
+
+      const savingsPct = tradEnergyMWh > 0 ? ((tradEnergyMWh - currentEnergyMWh) / tradEnergyMWh) * 100 : 0;
+
+      // تحديث بطاقات النتائج
+      document.getElementById('resEnergyMWh').textContent = Math.round(currentEnergyMWh).toLocaleString();
+      document.getElementById('resCostUSD').textContent = costUSD >= 1000000
+        ? `$${(costUSD / 1000000).toFixed(2)}M`
+        : `$${Math.round(costUSD / 1000).toLocaleString()}K`;
+      document.getElementById('resCO2Tons').textContent = Math.round(co2Tons).toLocaleString();
+      document.getElementById('resSavingsPct').textContent = `${savingsPct.toFixed(1)}%`;
+
+      const savedMWh = Math.max(0, Math.round(tradEnergyMWh - currentEnergyMWh));
+      document.getElementById('simSummaryText').textContent =
+        `القدرة الكلية الحالية للمركز: ${currentTotalKw.toFixed(0)} kW (مقابل ${tradTotalKw.toFixed(0)} kW في النظام التقليدي). توفّر إعداداتك ${savedMWh.toLocaleString()} ميغاواط.ساعة سنويًا!`;
+
+      // تحديث الرسم البياني
+      if (energyChart) {
+        energyChart.data.datasets[0].data = [Math.round(tradEnergyMWh), Math.round(currentEnergyMWh)];
+        energyChart.update();
+      }
+    }
+
+    function initChart() {
+      const ctx = document.getElementById('energyChart').getContext('2d');
+      const isDark = htmlEl.classList.contains('dark');
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.25)';
+
+      energyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['المركز التقليدي (هوائي PUE 1.6 + FP32)', 'إعداداتك الحالية (المحاكي)'],
+          datasets: [{
+            label: 'الاستهلاك السنوي للكهرباء (MWh)',
+            data: [14016, 2891],
+            backgroundColor: [
+              'rgba(245, 158, 11, 0.85)',
+              'rgba(13, 148, 136, 0.9)'
+            ],
+            borderColor: [
+              'rgb(217, 119, 6)',
+              'rgb(15, 118, 110)'
+            ],
+            borderWidth: 2,
+            borderRadius: 10,
+            barPercentage: 0.55
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              rtl: true,
+              titleFont: { family: 'Cairo', size: 13 },
+              bodyFont: { family: 'Cairo', size: 13 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { color: textColor, font: { family: 'Cairo' } },
+              grid: { color: gridColor }
+            },
+            x: {
+              ticks: { color: textColor, font: { family: 'Cairo', weight: 'bold' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChartTheme() {
+      if (!energyChart) return;
+      const isDark = htmlEl.classList.contains('dark');
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.25)';
+      energyChart.options.scales.y.ticks.color = textColor;
+      energyChart.options.scales.y.grid.color = gridColor;
+      energyChart.options.scales.x.ticks.color = textColor;
+      energyChart.update();
+    }
+
+    [serverCountSlider, serverPowerSlider, pueSlider, cleanEnergySlider].forEach(slider => {
+      slider.addEventListener('input', updateSimulation);
+    });
+
+    document.getElementById('resetSimBtn').addEventListener('click', () => {
+      serverCountSlider.value = 200;
+      serverPowerSlider.value = 5000;
+      pueSlider.value = 1.10;
+      cleanEnergySlider.value = 80;
+      setPrecision(true);
+    });
+
+    initChart();
+    updateSimulation();
+
+    // 8. زر نسخ كود Python
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      const codeText = document.getElementById('pythonSourceCode').innerText;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = codeText;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextArea);
+
+      const copyTextEl = document.getElementById('copyCodeText');
+      copyTextEl.textContent = 'تم النسخ بنجاح!';
+      setTimeout(() => {
+        copyTextEl.textContent = 'نسخ الكود';
+      }, 2000);
+    });
+
+    // 9. بنك الأسئلة الاستنتاجية التفاعلي (8 MCQ + 5 مقالي)
+    const mcqData = [
+      {
+        q: "1. السبب الفيزيائي المباشر الذي أدى إلى انهيار قانون دينارد في منتصف العقد الأول من الألفية وتوقف ارتفاع ترددات المعالجات هو:",
+        options: [
+          "نفاذ خام السيليكون المستخدم في تصنيع الرقائق.",
+          "ظهور تسرب التيار والنفق الكمومي نتيجة رقة الطبقة العازلة وانخفاض جهد العتبة.",
+          "صعوبة كتابة البرمجيات المتوازية.",
+          "ارتفاع تكلفة التبريد المائي."
+        ],
+        correct: 1,
+        explanation: "عندما انخفض جهد التشغيل لأقل من 1 فولت وأصبحت طبقة العازل بسمك بضع ذرات، لم يعد الترانزستور يُغلق تمامًا وتسربت الإلكترونات عبر النفق الكمومي."
+      },
+      {
+        q: "2. إذا استهلك مركز بيانات طاقة إجمالية قدرها 110 MW، ووصلت الطاقة الفعلية إلى الخوادم وأجهزة الشبكات بمقدار 100 MW، فإن مؤشر فعالية استخدام الطاقة (PUE) يساوي:",
+        options: ["0.90", "1.00", "1.10", "10.0"],
+        correct: 2,
+        explanation: "يُحسب مؤشر PUE بقسمة إجمالي طاقة المركز على طاقة أجهزة الحوسبة: 110 ÷ 100 = 1.10."
+      },
+      {
+        q: "3. تُفسّر «مفارقة جيفونز» في قطاع مراكز البيانات ظاهرة:",
+        options: [
+          "ثبات كثافة الطاقة عند تصغير الترانزستور.",
+          "ارتفاع الاستهلاك الكلي للكهرباء رغم تحسن كفاءة الشريحة الواحدة بسبب توسع التطبيقات والطلب.",
+          "انخفاض كفاءة التبريد السائل في درجات الحرارة المنخفضة.",
+          "توقف تصنيع الرقاقات ثلاثية الأبعاد."
+        ],
+        correct: 1,
+        explanation: "انخفاض تكلفة الحوسبة وزيادة كفاءتها شجعا على ظهور تطبيقات شديدة الشراهة للطاقة مثل الذكاء الاصطناعي التوليدي وبث 4K."
+      },
+      {
+        q: "4. أي من الحلول التالية يمثل تطبيقًا لـ «الحوسبة الواعية بالكربون» على مستوى البرمجيات؟",
+        options: [
+          "استخدام الألياف الضوئية داخل الشريحة.",
+          "جدولة تدريب نماذج الذكاء الاصطناعي ليتم في ساعات ذروة إنتاج الطاقة الشمسية.",
+          "غمر الخوادم في سائل عازل للحرارة.",
+          "بناء مفاعل نووي صغير بجانب المركز."
+        ],
+        correct: 1,
+        explanation: "الحوسبة الواعية بالكربون تعتمد على ترحيل المهام البرمجية غير العاجلة زمنيًا وجغرافيًا لتتوافق مع توفر الطاقة النظيفة."
+      },
+      {
+        q: "5. عند تقليص أبعاد الترانزستور بمعامل κ وفق قانون دينارد المثالي، فإن القدرة الكهربائية المستهلكة لكل ترانزستور تتغير بنسبة:",
+        options: ["1 / κ", "1 / κ²", "κ²", "تبقى ثابتة دون تغيير"],
+        correct: 1,
+        explanation: "بما أن الجهد V ينخفض بمقدار 1/κ والتيار I ينخفض بمقدار 1/κ، فإن القدرة P = V × I تنخفض بمقدار 1/κ²."
+      },
+      {
+        q: "6. تعتمد تقنية الطباعة الحجرية بالأشعة فوق البنفسجية القصوى (EUV) في تصنيع المعالجات الحديثة على:",
+        options: [
+          "زيادة الطول الموجي للضوء لزيادة الطاقة.",
+          "تقليل الطول الموجي للضوء (13.5 nm) لتقليل الحيود البصري ونقش تفاصيل أصغر.",
+          "استبدال السيليكون بالنحاس النقي.",
+          "رفع جهد التشغيل إلى 12 فولت."
+        ],
+        correct: 1,
+        explanation: "وفق معيار رايلي (CD = k1 × λ / NA)، تقليل الطول الموجي λ يسمح برسم تفاصيل أدق وأصغر على رقاقة السيليكون."
+      },
+      {
+        q: "7. تُعرف الظاهرة التي تمنع تشغيل جميع ترانزستورات الشريحة الحديثة بأقصى طاقتها في اللحظة نفسها خوفًا من انصهارها باسم:",
+        options: [
+          "النفق الكمومي (Quantum Tunneling)",
+          "السيليكون المظلم (Dark Silicon)",
+          "تقطير المعرفة (Knowledge Distillation)",
+          "التغليف ثلاثي الأبعاد (3D Packaging)"
+        ],
+        correct: 1,
+        explanation: "بسبب حدود الحرارة والطاقة بعد انهيار قانون دينارد، يُضطر المصممون لإطفاء أجزاء من الشريحة بالتناوب فيما يُعرف بالسيليكون المظلم."
+      },
+      {
+        q: "8. تحويل أوزان نموذج الذكاء الاصطناعي من صيغة FP32 إلى صيغة FP8 يؤدي إلى:",
+        options: [
+          "مضاعفة استهلاك الطاقة 4 مرات.",
+          "خفض استهلاك الطاقة وحجم الذاكرة المطلوبة بمقدار 4 أضعاف تقريبًا.",
+          "إلغاء الحاجة إلى التبريد نهائيًا.",
+          "إيقاف عمل الأنوية المتعددة."
+        ],
+        correct: 1,
+        explanation: "تقليل تمثيل الرقم من 32 بت إلى 8 بت يقلل حجم البيانات المنقولة والعمليات الحسابية إلى الربع تقريبًا مع الحفاظ على دقة النموذج."
+      }
+    ];
+
+    const essayData = [
+      {
+        q: "1. رغم استمرار تضاعف الترانزستورات وفق قانون مور بعد عام 2006، اضطر المصممون لتثبيت تردد الساعة والتحول إلى المعالجات متعددة الأنوية (Multi-Core). فسّر ذلك في ضوء معادلة القدرة الديناميكية.",
+        a: "مع انهيار قانون دينارد وتوقف انخفاض الجهد الكهربائي (V) بسبب تسرب التيار، أصبحت القدرة الديناميكية (P = C × V² × f) تتناسب طرديًا مع التردد (f). رفع التردد كان سيؤدي لارتفاع حاد في كثافة الحرارة وانصهار الشريحة (السيليكون المظلم)، لذا استُخدمت الترانزستورات الإضافية لبناء أنوية متعددة تعمل بالتوازي بتردد معتدل."
+      },
+      {
+        q: "2. لماذا يُجبر ارتفاع كثافة الرف إلى 100 kW المهندسين على التحول من التبريد الهوائي إلى التبريد السائل، وكيف يحسّن التبريد بالغمر (Immersion Cooling) مؤشر PUE؟",
+        a: "السعة الحرارية النوعية للهواء وكثافته منخفضة جدًا مقارنة بالسوائل (ينقل الماء الحرارة بكفاءة تفوق الهواء بـ 3000 مرة)، مما يجعل سحب 100 kW من حيز ضيق بالهواء مستحيلًا هندسيًا. التبريد بالغمر يمتص الحرارة مباشرة من المكونات ويلغي مراوح الخوادم وأجهزة التكييف الضخمة، مما يقلل الطاقة غير الحوسبية ويقرب مؤشر PUE من 1.1."
+      },
+      {
+        q: "3. لماذا تستثمر شركات التكنولوجيا الكبرى في المفاعلات النووية المعيارية الصغيرة (SMRs) لتشغيل مراكز الذكاء الاصطناعي بدلًا من الاكتفاء بالطاقة الشمسية والرياح؟",
+        a: "تعمل مراكز البيانات بحمل كهربائي ثابت ومستمر طوال 24 ساعة (Baseload)، بينما الطاقة الشمسية والرياح متقطعة وتعتمد على الطقس؛ وتوفر مفاعلات SMR طاقة نظيفة خالية من الانبعاثات الكربونية ومستمرة بنسبة تتجاوز 90% وبمساحة جغرافية صغيرة بجانب المراكز."
+      },
+      {
+        q: "4. يحل التغليف ثلاثي الأبعاد (رصّ الرقاقات عموديًا) مشكلة الطاقة المهدرة في نقل البيانات لمسافات طويلة، لكنه يخلق تحديًا فيزيائيًا جديدًا يرتبط بقانون دينارد. ما هو هذا التحدي؟",
+        a: "تكديس طبقات متعددة من السيليكون النشط فوق بعضها البعض يضاعف «كثافة الطاقة الحرارية لكل وحدة حجم»، ويجعل إخراج الحرارة من الطبقات الداخلية المحصورة في المنتصف أصعب بكثير، مما يتطلب تقنيات تبريد متقدمة بين الطبقات."
+      },
+      {
+        q: "5. كيف تساهم معمارية مزيج الخبراء (Mixture of Experts - MoE) في تقليل استهلاك الكهرباء لخوادم الذكاء الاصطناعي دون تغيير العتاد؟",
+        a: "بدلًا من تنشيط جميع معاملات الشبكة العصبية الضخمة مع كل سؤال يطرحه المستخدم، تقوم خوارزمية التوجيه بتفعيل جزء صغير فقط من الشبكة (الخبير المختص بنوع السؤال)، مما يقلل عدد العمليات الحسابية والوصول للذاكرة بنسبة 70–80% ويوفر الطاقة."
+      }
+    ];
+
+    const mcqContainer = document.getElementById('mcqContainer');
+    const scoreEl = document.getElementById('quizScore');
+    let userAnswers = {};
+
+    function renderMCQ() {
+      mcqContainer.innerHTML = '';
+      userAnswers = {};
+      scoreEl.textContent = '0';
+
+      mcqData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'font-bold text-slate-900 dark:text-white mb-3 text-sm sm:text-base';
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsGrid = document.createElement('div');
+        optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+        const feedbackBox = document.createElement('div');
+        feedbackBox.className = 'hidden mt-3 p-3 rounded-lg text-xs sm:text-sm font-semibold';
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn text-right p-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-teal-500 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2';
+          const letters = ['أ', 'ب', 'ج', 'د'];
+          btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold flex items-center justify-center shrink-0">${letters[optIdx]}</span><span>${optText}</span>`;
+
+          btn.addEventListener('click', () => {
+            if (userAnswers[qIdx] !== undefined) return; // منع التغيير بعد الإجابة
+            userAnswers[qIdx] = optIdx;
+
+            const allBtns = optsGrid.querySelectorAll('.opt-btn');
+            allBtns.forEach((b, idx) => {
+              b.disabled = true;
+              b.classList.remove('hover:border-teal-500');
+              if (idx === item.correct) {
+                b.className = 'opt-btn text-right p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold flex items-center gap-2';
+              } else if (idx === optIdx && optIdx !== item.correct) {
+                b.className = 'opt-btn text-right p-3 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 text-xs sm:text-sm font-bold flex items-center gap-2';
+              } else {
+                b.classList.add('opacity-60');
+              }
+            });
+
+            feedbackBox.classList.remove('hidden');
+            if (optIdx === item.correct) {
+              feedbackBox.className = 'mt-3 p-3 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-100/80 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800';
+              feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> ${item.explanation}`;
+            } else {
+              feedbackBox.className = 'mt-3 p-3 rounded-lg text-xs sm:text-sm font-semibold bg-rose-100/80 dark:bg-rose-900/40 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
+              feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> ${item.explanation}`;
+            }
+
+            // تحديث الدرجة الكلية
+            let totalScore = 0;
+            Object.keys(userAnswers).forEach(k => {
+              if (userAnswers[k] === mcqData[k].correct) totalScore++;
+            });
+            scoreEl.textContent = totalScore;
+          });
+
+          optsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optsGrid);
+        card.appendChild(feedbackBox);
+        mcqContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', renderMCQ);
+    renderMCQ();
+
+    // توليد الأسئلة المقالية الاستنتاجية
+    const essayContainer = document.getElementById('essayContainer');
+    essayData.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
+
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <p class="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-relaxed">${item.q}</p>
+          <button type="button" class="toggle-essay-btn shrink-0 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors no-print">
+            إظهار نموذج الإجابة
+          </button>
+        </div>
+        <div class="essay-answer hidden mt-3 p-3.5 rounded-xl bg-teal-50/90 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-xs sm:text-sm text-slate-800 dark:text-teal-200 leading-relaxed">
+          <strong class="text-teal-800 dark:text-teal-300 block mb-1">نموذج الاستنتاج العلمي:</strong>
+          ${item.a}
+        </div>
+      `;
+
+      const toggleBtn = box.querySelector('.toggle-essay-btn');
+      const answerDiv = box.querySelector('.essay-answer');
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = answerDiv.classList.toggle('hidden');
+        toggleBtn.textContent = isHidden ? 'إظهار نموذج الإجابة' : 'إخفاء الإجابة';
+      });
+
+      essayContainer.appendChild(box);
+    });
+  </script>
+</body>
+</html>
